@@ -7,7 +7,7 @@ The website is not public to anyone to use it, I setted in my home server, I am 
 
 - Python
 - Django
-- sqlite
+- sql
 - javascript
 
 ## Features
