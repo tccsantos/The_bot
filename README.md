@@ -1,29 +1,66 @@
-# The_bot
+# The_bot — Theme Manager and Tournament
 
-This is a local website made to manage themes my friends and I set monthly for our Discord server. It may look silly (it is) but it is quite helpful, with how it manages themes, making it simple to add, remove, filter according to seasons and special events, and, finally, choose a theme.
-The website is not public to anyone to use it, I setted in my home server, I am the only one who has access to it, as it is not supposed to be on the internet, it is only a managing tool.
+A local web app to manage the monthly themes my friends and I pick for our Discord server — and to choose the next one through an interactive tournament instead of a boring random draw.
 
-## Technologies
+It may look silly (it is), but it is genuinely useful: themes pile up fast, and this keeps them organized, filterable and fair to pick from. It runs on my home server, for my own use — it was never meant to be a public website.
 
-- Python
-- Django
-- SQL
-- JavaScript
+> **Status:** in use and evolving. This is the project where I learned Django, and I still add to it when the group needs something new.
+
+<!-- TODO: add screenshots or a GIF of the tournament here -->
 
 ## Features
 
-- An simple and intuitive UI
-- A Database to save all possible themes, users and preferences
-- A history to check all themes chosen monthly
-- The game itself, a random choice among all your themes
+- Create, edit and delete themes, with filters for seasons and special events
+- Manage the participants and their preferences
+- Run an interactive tournament to elect the month's theme
+- Keep a history of every theme chosen, month by month
+- Simple, intuitive interface built with Django templates and JavaScript
 
-## The Process
+## How it started
 
-This bot used to be a simple python script along side a few CSV files, but it was hard to manage and maintain, specially with the growing number of themes. It needed a rework and I also wanted to learn Django, so now I have this project.
-Even though the project is silly as an idea, it really helped me learn the fundamentals of the framework. 
- 
-## Running the Project
+This used to be a Python script plus a few CSV files. As the number of themes grew, that became hard to manage — and I wanted to learn Django. So the script became this app, with a real database, forms, and separate modules for themes, users and the game itself.
 
-1. Clone the repository
-2. Set it up in your local machine or local server
-3. Start using it
+## Technologies
+
+- Python and Django
+- SQLite (via Django ORM)
+- JavaScript, HTML and CSS
+
+## Project structure
+
+| App | Responsibility |
+|---|---|
+| `theme_manager/` | Themes: create, list, filter, edit, delete |
+| `user_manager/` | Participants and their data |
+| `game_manager/` | The tournament flow and the history of chosen themes |
+
+## Running it locally
+
+```bash
+git clone https://github.com/tccsantos/The_bot.git
+cd The_bot
+python -m venv .venv
+source .venv/bin/activate
+pip install django
+python manage.py migrate
+python manage.py runserver
+```
+
+Then open <http://127.0.0.1:8000/> or the address to your personal server as I do (remember to properly set it).
+
+> **Note:** this is a personal, local-only tool. The default settings are for development (`DEBUG = True`) — do not expose it to the internet as-is.
+
+## Roadmap
+
+- [ ] Add screenshots/demo to this README
+- [ ] Pin dependencies in a `requirements.txt`
+- [ ] Add automated tests for the tournament flow
+- [ ] Statistics page: most chosen themes, participation over time
+- [ ] Few QoL improvements in the Theme and User management
+- [ ] Adaptable and expandable classes to the themes
+
+## Author
+
+Thiago Cortez — [GitHub](https://github.com/tccsantos) · [LinkedIn](https://www.linkedin.com/in/thiago-cortez-cursino/)
+
+<!-- TODO before publishing: confirm the Django version used and add a license. -->
